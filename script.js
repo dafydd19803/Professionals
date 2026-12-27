@@ -18,7 +18,11 @@ const STAGES = [
     id: 2,
     number: '02',
     title: 'Finance & Acquire',
-    description: 'Finance brokers, lenders, solicitors, valuers and advisers involved in funding and completing a property transaction.',
+    description: 'Finance brokers, lenders, solicitors, valuers and advisers involved in funding and completing a property transaction. Buyers may also want to read ',
+    descriptionLink: {
+      href: 'https://www.bluedawncommercial.co.uk/capitalallowances/capital-allowances-when-buying/',
+      text: 'capital allowances when buying commercial property'
+    },
     categories: ['Commercial Finance Brokers', 'Commercial Lenders', 'Commercial Solicitors', 'Commercial Valuers', 'Accountants', 'Tax Advisers']
   },
   {
@@ -110,7 +114,15 @@ function selectStage(stageId, updateFilter) {
   });
   elements.stageNumber.textContent = stage.number;
   elements.stageTitle.textContent = stage.title;
-  elements.stageDescription.textContent = stage.description;
+  elements.stageDescription.replaceChildren(document.createTextNode(stage.description));
+  if (stage.descriptionLink) {
+    const link = document.createElement('a');
+    link.href = stage.descriptionLink.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = stage.descriptionLink.text;
+    elements.stageDescription.append(link, document.createTextNode('.'));
+  }
   elements.capitalAllowancesCta.hidden = stage.id !== 4;
   elements.stageCategories.replaceChildren();
   stage.categories.forEach((category) => {
